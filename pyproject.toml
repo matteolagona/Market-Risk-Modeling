@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vol-models"
+version = "0.1.0"
+description = "Comparison of EWMA, GARCH and GJR-GARCH volatility forecasts"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Matteo Lagona" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "yfinance>=0.2.40",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "arch>=6.3",
+    "statsmodels>=0.14",
+    "jupyter>=1.0",
+    "nbconvert>=7.8",
+    "ipykernel>=6.29",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "--cov=src/vol_models --cov-report=term-missing"
