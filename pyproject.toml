@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "market-risk-modeling"
+version = "0.1.0"
+description = "Volatility forecasts, VaR and expected shortfall of an equity portfolio, and FRTB capital of a trading book"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Matteo Lagona" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "yfinance>=0.2.40",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "arch>=6.3",
+    "statsmodels>=0.14",
+    "QuantLib>=1.33",
+    "jupyter>=1.0",
+    "nbconvert>=7.8",
+    "ipykernel>=6.29",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+var_engine = ["*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

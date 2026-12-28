@@ -151,7 +151,7 @@ def validation_table(config: dict) -> pd.DataFrame:
 
 def main() -> None:
     table = validation_table(load_config())
-    table.to_csv(resolve_path("results/tables/es_test_validation.csv"))
+    table.to_csv(resolve_path("results/tables/portfolio/es_test_validation.csv"))
     print(table.round(3))
 
 
